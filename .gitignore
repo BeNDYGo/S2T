@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# SwiftPM & Xcode build artifacts
+app/.build/
+.swiftpm/
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+
+# Built app bundle (reproducible via scripts/build-app.sh)
+dist/
+
+# Local models, recordings and private data
+app/Vendor/
+*.sqlite*
+*.pcm
+*.wav
+*.m4a
+*.tzf
+*.tzf.gz
+.env*
+__pycache__/
+*.pyc
+*.log
