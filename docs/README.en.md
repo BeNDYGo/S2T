@@ -13,10 +13,11 @@ Tested on Apple Silicon. Requires macOS 14 or later, Xcode with Swift 6, and Rus
 ```bash
 git clone https://github.com/BeNDYGo/S2T.git
 cd S2T
-./scripts/rebuild-tinyasr.sh
-./scripts/build-app.sh
+./build.sh
 open dist/S2T.app
 ```
+
+Run `./create-dmg.sh` after building to generate a DMG, ZIP and SHA-256 checksums in `dist/`.
 
 Open the waveform menu and download a language pack. Grant microphone access to record and Accessibility access to paste. Without Accessibility access, the transcript is copied to the clipboard when dictation ends.
 

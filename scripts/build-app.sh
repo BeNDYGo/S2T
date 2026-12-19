@@ -21,6 +21,8 @@ SDK_VERSION="$(xcrun --sdk macosx --show-sdk-version)"
 # SwiftPM can put the deployment target in both version fields of LC_BUILD_VERSION.
 # Keep macOS 14 compatibility while opting in to the installed SDK's SwiftUI behavior.
 swift build -c release --scratch-path "$SCRATCH_DIR" \
+    -Xswiftc -file-prefix-map -Xswiftc "$ROOT_DIR=/src/S2T" \
+    -Xswiftc -debug-prefix-map -Xswiftc "$HOME=/home/build" \
     -Xlinker -platform_version -Xlinker macos -Xlinker 14.0 -Xlinker "$SDK_VERSION"
 
 BIN_PATH="$SCRATCH_DIR/release/S2T"
@@ -37,6 +39,7 @@ rm -rf "$APP_BUNDLE"
 mkdir -p "$MACOS_DIR" "$RESOURCES_DIR"
 cp "$BIN_PATH" "$MACOS_DIR/S2T"
 chmod +x "$MACOS_DIR/S2T"
+strip -S "$MACOS_DIR/S2T"
 
 # The packaged app resolves these via Bundle.main. SwiftPM provides Bundle.module for tests.
 cp "$APP_DIR/Sources/S2TCore/Resources/silero_vad.onnx" "$RESOURCES_DIR/"
@@ -141,6 +144,7 @@ if let png = rep.representation(using: .png, properties: [:]) {
 }
 SWIFT
 
+sips -z 320 320 "$BASE_PNG" --out "$DIST_DIR/S2T-icon.png" >/dev/null
 sips -z 32 32     "$BASE_PNG" --out "$ICONSET_DIR/ic11.png" >/dev/null
 sips -z 64 64     "$BASE_PNG" --out "$ICONSET_DIR/ic12.png" >/dev/null
 sips -z 128 128   "$BASE_PNG" --out "$ICONSET_DIR/ic07.png" >/dev/null
