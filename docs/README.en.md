@@ -15,6 +15,8 @@ Requires **Apple Silicon and macOS 14 or later**. The interface and spoken punct
 3. Click the waveform in the menu bar and download a **Telegram TinyASR** language pack such as **RU + EN** (about 33 MB).
 4. Grant **Microphone** access to record. Enable **S2T** under **System Settings → Privacy & Security → Accessibility** to paste into the focused field. Without this permission, S2T copies the transcript to the clipboard.
 
+![macOS Privacy & Security showing Open Anyway for S2T](images/macos-open-anyway.png)
+
 Press **Option Shift D** to start dictating and again to transcribe the recording.
 
 For pause mode, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and select **По паузам → Установить детектор речи**. The default pause is 500 ms. Esc discards pending phrases and leaves previously inserted text in place.
